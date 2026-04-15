@@ -1,0 +1,24 @@
+name: 登录成功的用例
+
+
+steps:
+  -request: #登录请求
+    method: POST
+    url: https://116.62.63.211/shop/api.php?applicatuion=app&application_cilent
+    params:
+      s: user/login
+    json: {
+      "account": "beibei_11o5",
+      "pwd": "beibei_1105",
+      "type": "username"
+    }
+  -response: #断言响应
+    status_code: 200
+    json:
+      code: 0
+      msg: 登陆成功
+      data:
+        username: beibei_1105
+  -extract:
+      - token: [ json,$.data.token ]
+
